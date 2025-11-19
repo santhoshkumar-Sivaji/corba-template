@@ -1,0 +1,22 @@
+# Spring Boot configuration for JacORB (Primary)
+spring:
+  application:
+    name: corba-migration-app
+
+# CORBA ORB settings for JacORB
+corba:
+  orb:
+    initial-host: localhost    # Change to your CORBA NameService host (e.g., 192.168.1.100 or corba-server.example.com)
+    initial-port: 900          # Change to your NameService port (default: 900 for JacORB, 2809 for older versions)
+
+# JacORB-specific settings (if needed)
+jacorb:
+  log:
+    default:
+      verbosity: 3
+  
+# Logging
+logging:
+  level:
+    com.yourorg.corba: DEBUG
+    org.jacorb: INFO

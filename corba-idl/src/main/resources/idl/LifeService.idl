@@ -1,0 +1,41 @@
+// Simple example IDL for CORBA migration skeleton
+// This will be replaced with your actual IDL files
+
+module com {
+    module yourorg {
+        module corba {
+            module life {
+                
+                // Simple struct example
+                struct LifeInfo {
+                    string id;
+                    string name;
+                    long age;
+                    boolean active;
+                };
+                
+                // Simple exception example
+                exception LifeException {
+                    string reason;
+                    long errorCode;
+                };
+                
+                // Simple service interface
+                interface LifeService {
+                    
+                    // Get life info by ID
+                    LifeInfo getLifeInfo(in string id) raises (LifeException);
+                    
+                    // Create new life entry
+                    string createLife(in LifeInfo info) raises (LifeException);
+                    
+                    // Update existing life entry
+                    void updateLife(in LifeInfo info) raises (LifeException);
+                    
+                    // Check if service is alive
+                    boolean ping();
+                };
+            };
+        };
+    };
+};

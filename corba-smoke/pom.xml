@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 
+         http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.yourorg</groupId>
+        <artifactId>corba-migration-parent</artifactId>
+        <version>1.0.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>corba-smoke</artifactId>
+    <packaging>jar</packaging>
+
+    <name>CORBA Smoke Tests</name>
+    <description>Integration tests for both JacORB and Orbix profiles</description>
+
+    <dependencies>
+        <!-- All modules for integration testing -->
+        <dependency>
+            <groupId>com.yourorg</groupId>
+            <artifactId>corba-adapter</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.yourorg</groupId>
+            <artifactId>corba-server</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>com.yourorg</groupId>
+            <artifactId>business-core</artifactId>
+        </dependency>
+
+        <!-- Spring Boot Test -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- JUnit 5 -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <!-- ArchUnit for architecture tests -->
+        <dependency>
+            <groupId>com.tngtech.archunit</groupId>
+            <artifactId>archunit-junit5</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <configuration>
+                    <!-- Run tests with JacORB profile by default -->
+                    <systemPropertyVariables>
+                        <spring.profiles.active>${test.profile}</spring.profiles.active>
+                    </systemPropertyVariables>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+
+    <profiles>
+        <!-- Profile for JacORB tests -->
+        <profile>
+            <id>test-jacorb</id>
+            <activation>
+                <activeByDefault>true</activeByDefault>
+            </activation>
+            <properties>
+                <test.profile>jacorb</test.profile>
+            </properties>
+        </profile>
+
+        <!-- Profile for Orbix tests -->
+        <profile>
+            <id>test-orbix</id>
+            <properties>
+                <test.profile>orbix</test.profile>
+            </properties>
+        </profile>
+    </profiles>
+
+</project>

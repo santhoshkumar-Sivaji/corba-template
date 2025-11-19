@@ -1,0 +1,14 @@
+# CORBA Service Configuration
+# Service names as registered in the remote NameService
+
+corba:
+  services:
+    # Example service configuration
+    life-service:
+      name: "LifeService"              # Name registered in NameService
+      enabled: true
+    
+    # Add more services as needed
+    # another-service:
+    #   name: "AnotherService"
+    #   enabled: true

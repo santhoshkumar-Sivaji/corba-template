@@ -1,0 +1,16 @@
+# Test configuration for smoke tests
+spring:
+  application:
+    name: corba-smoke-test
+
+# Use JacORB by default
+corba:
+  orb:
+    initial-host: localhost
+    initial-port: 900
+
+# Logging
+logging:
+  level:
+    com.yourorg: DEBUG
+    org.jacorb: INFO

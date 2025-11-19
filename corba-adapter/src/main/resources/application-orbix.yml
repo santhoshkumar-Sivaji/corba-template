@@ -1,0 +1,21 @@
+# Spring Boot configuration for Orbix (Optional/Fallback)
+spring:
+  application:
+    name: corba-migration-app
+
+# CORBA ORB settings for Orbix
+corba:
+  orb:
+    initial-host: localhost
+    initial-port: 1570  # Orbix typically uses different port
+
+# Orbix-specific settings (to be configured when Orbix is used)
+# orbix:
+#   domain: your_domain
+#   config: path_to_orbix_config
+
+# Logging
+logging:
+  level:
+    com.yourorg.corba: DEBUG
+    com.iona: INFO  # Orbix packages
