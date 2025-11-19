@@ -17,5 +17,5 @@ corba:
 # Logging
 logging:
   level:
-    com.yourorg.corba: DEBUG
+    com.r3.corba: DEBUG
     com.iona: INFO  # Orbix packages

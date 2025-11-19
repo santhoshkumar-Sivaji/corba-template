@@ -180,8 +180,8 @@ curl http://localhost:8080/api/corba/diagnostics/services
 You can also use the diagnostics component directly in your code:
 
 ```java
-import com.yourorg.corba.adapter.diagnostics.CorbaConnectivityDiagnostics;
-import com.yourorg.corba.adapter.diagnostics.CorbaConnectivityDiagnostics.DiagnosticReport;
+import com.r3.corba.adapter.diagnostics.CorbaConnectivityDiagnostics;
+import com.r3.corba.adapter.diagnostics.CorbaConnectivityDiagnostics.DiagnosticReport;
 import org.springframework.beans.factory.annotation.Autowired;
 
 @Component

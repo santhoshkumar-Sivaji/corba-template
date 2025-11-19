@@ -325,7 +325,7 @@ Ensure parent POM has:
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-maven-plugin</artifactId>
     <configuration>
-        <mainClass>com.yourorg.corba.adapter.diagnostics.CorbaDiagnosticsCli</mainClass>
+        <mainClass>com.r3.corba.adapter.diagnostics.CorbaDiagnosticsCli</mainClass>
     </configuration>
 </plugin>
 ```

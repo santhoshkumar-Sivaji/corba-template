@@ -12,5 +12,5 @@ corba:
 # Logging
 logging:
   level:
-    com.yourorg: DEBUG
+    com.r3: DEBUG
     org.jacorb: INFO
